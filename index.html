@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label for="id">Id:</label>
+    <input type="text" id="id">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name">
+    <label for="age">age:</label>
+    <input type="number" id="age" name="age">
+    <button onclick="insertData()">Submit</button>
+     <button onclick="updateData()">Update</button>
+     <button onclick="deleteData()">Delete</button>
+    
+    <div id="output">
+
+    </div>
+
+    <script>
+        function insertData(){
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+
+            const data = {
+                name: name,
+                age: age
+            };
+            fetch('http://localhost/post.php',{
+                method : 'POST',
+                headers : {
+                    'Content-Type' : 'application/json'
+                },
+                body : JSON.stringify(data)
+            }).then(response => response.json())
+            .then(data => {
+                document.getElementById('output').innerHTML =`<p>${data.message}</p>`;
+            }).catch(error => {
+                console.error('Error:', error);
+            });
+        }
+
+         function fetchData(){
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+
+            const data = {
+                name: name,
+                age: age
+            };
+            fetch('http://localhost/post.php',{
+                method : 'GET',
+                headers : {
+                    'Content-Type' : 'application/json'
+                },
+                body : JSON.stringify(data)
+            }).then(response => response.json())
+            .then(data => {
+                document.getElementById('output').innerHTML =`<p>${data.message}</p>`;
+            }).catch(error => {
+                console.error('Error:', error);
+            });
+        }
+
+
+        function updateData(){
+            const id = document.getElementById('id').value;
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+
+            const data = {
+                id: id,
+                name: name,
+                age: age
+            };
+            fetch('http://localhost:8080/post.php',{
+                method : 'PUT',
+                headers : {
+                    'Content-Type' : 'application/json'
+                },
+                body : JSON.stringify(data)
+                
+            }).then(response => response.json())
+            .then(data => {
+                document.getElementById('output').innerHTML = JSON.stringify(data);
+            }).catch(error => {
+                console.error('Error:', error);
+            });
+        }
+        fetchData();
+    </script>
+
+
+</body>
+</html>
